@@ -1,0 +1,182 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  order    Int
+  active   Boolean   @default(true)
+  services Service[]
+}
+
+model Service {
+  id          String    @id @default(cuid())
+  categoryId  String
+  category    Category  @relation(fields: [categoryId], references: [id])
+  name        String
+  description String
+  pricingType String // 'monthly' | 'one-off' | 'both' | 'hourly'
+  serviceType String    @default("individual") // 'individual' | 'combined'
+  active      Boolean   @default(true)
+  order       Int
+  tiers       Tier[]
+  websites    Website[]
+
+  @@index([categoryId])
+}
+
+model Tier {
+  id            String        @id @default(cuid())
+  serviceId     String
+  service       Service       @relation(fields: [serviceId], references: [id])
+  label         String // 'Basic' | 'Advanced' | 'Premium' (or custom)
+  featured      Boolean       @default(false)
+  order         Int
+  combinedValue Float? // for combined services: sum of individual prices
+  saves         Float? // for combined services: saving vs individual
+  commitment    String? // e.g. "6-month minimum"
+  pricing       TierPricing[]
+  features      TierFeature[]
+
+  @@index([serviceId])
+}
+
+model TierPricing {
+  id     String @id @default(cuid())
+  tierId String
+  tier   Tier   @relation(fields: [tierId], references: [id])
+  model  String // 'one-off' | 'managed-monthly' | 'managed-annual' | 'monthly' | 'hourly'
+  price  Float
+
+  @@index([tierId])
+}
+
+model TierFeature {
+  id     String @id @default(cuid())
+  tierId String
+  tier   Tier   @relation(fields: [tierId], references: [id])
+  text   String
+  order  Int
+
+  @@index([tierId])
+}
+
+model Bundle {
+  id       String         @id @default(cuid())
+  name     String
+  tagline  String
+  icon     String
+  tag      String
+  tagColor String
+  featured Boolean        @default(false)
+  active   Boolean        @default(true)
+  cycles   String[]
+  items    BundleItem[]
+  pricing  BundlePricing?
+  websites Website[]
+}
+
+model BundleItem {
+  id       String @id @default(cuid())
+  bundleId String
+  bundle   Bundle @relation(fields: [bundleId], references: [id])
+  label    String
+  price    Float
+  type     String // 'one-off' | 'monthly'
+  order    Int
+
+  @@index([bundleId])
+}
+
+model BundlePricing {
+  id                    String  @id @default(cuid())
+  bundleId              String  @unique
+  bundle                Bundle  @relation(fields: [bundleId], references: [id])
+  bundlePrice           Float?
+  originalPrice         Float?
+  annualMonthly         Float?
+  annualSavingsPerMonth Float?
+  oneOffPrice           Float?
+  monthlyPrice          Float?
+  savings               Float?
+  commitment            String?
+}
+
+model Quote {
+  id            String   @id @default(cuid())
+  clientName    String
+  clientEmail   String
+  clientCompany String?
+  phone         String?
+  bundleId      String?
+  customItems   Json?
+  billingCycle  String?
+  totalOneOff   Float?
+  totalMonthly  Float?
+  notes         String?
+  status        String   @default("new")
+  crmLeadId     String?
+  websiteId     String?
+  website       Website? @relation(fields: [websiteId], references: [id], onDelete: SetNull)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  // Admin list + dashboard (filter by status, newest first) and the
+  // per-email rate limit window (audit B-12)
+  @@index([status, createdAt])
+  @@index([createdAt])
+  @@index([bundleId])
+  @@index([websiteId])
+}
+
+// A website that sends customers here through its own link (/?site=<slug>).
+// Customers from that link see only its ticked services and bundles, or
+// everything when showAll is on.
+model Website {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  url         String?
+  // The CRM's ID for this website's lead source; leads from the website get it as their source
+  crmSourceId Int?
+  showAll     Boolean   @default(false)
+  active      Boolean   @default(true)
+  services    Service[]
+  bundles     Bundle[]
+  quotes      Quote[]
+  createdAt   DateTime  @default(now())
+}
+
+// One admin override. Without this row the deployment's CRM variables apply.
+model CrmSettings {
+  id             Int      @id @default(1)
+  revision       String   @default(cuid())
+  settings       Json
+  encryptedToken String?
+  updatedAt      DateTime @updatedAt
+}
+
+model EmailSettings {
+  id              Int     @id @default(1)
+  adminEnabled    Boolean
+  adminEmail      String
+  adminSubject    String
+  customerEnabled Boolean
+  customerSubject String
+  customerMessage String
+}
+
+model AdminUser {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}

@@ -1,0 +1,14 @@
+{
+  // Used by ts-node to run the seed scripts (npm run db:seed). Keeping these
+  // options in a file avoids passing inline JSON on the command line, which
+  // breaks in either cmd.exe or POSIX shells depending on the quoting.
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "target": "ES2020",
+    "esModuleInterop": true,
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["./*.ts"]
+}

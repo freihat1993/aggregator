@@ -1,0 +1,44 @@
+name: Deploy DB Migrations
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'prisma/migrations/**'
+      - 'prisma/schema.prisma'
+  workflow_dispatch: # allow manual trigger from GitHub UI
+
+jobs:
+  migrate:
+    name: Run Prisma Migrations
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+    env:
+      HAS_DATABASE: ${{ secrets.DATABASE_URL != '' }}
+    steps:
+      - name: Skip unconfigured database
+        if: env.HAS_DATABASE != 'true'
+        run: echo "No DATABASE_URL secret configured. Skipping migrations."
+      - name: Checkout code
+        if: env.HAS_DATABASE == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        if: env.HAS_DATABASE == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22' # Node 20 reached end-of-life in April 2026
+          cache: 'npm'
+
+      - name: Install dependencies
+        if: env.HAS_DATABASE == 'true'
+        run: npm ci
+
+      - name: Run migrations
+        if: env.HAS_DATABASE == 'true'
+        run: npx prisma migrate deploy
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}

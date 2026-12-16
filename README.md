@@ -24,6 +24,8 @@ https://github.com/user-attachments/assets/54fc19be-b8a3-4a7a-a526-ffce6e15bd3c
 
 Manage quotes, services, bundles and websites. CRM settings start at 1:50 and email templates at 2:14.
 
+The diagram shows a configured Perfex example. Lead creation requires an enabled connection and a source ID. Your CRM determines the status name. New installations use the stub until you configure delivery.
+
 https://github.com/user-attachments/assets/03a8b976-f93f-4f06-9609-5606cc66147d
 
 [Customer MP4](docs/videos/aggregator-customers.mp4) · [Admin MP4](docs/videos/aggregator-admin-guide.mp4) · Both videos are available in 720p.

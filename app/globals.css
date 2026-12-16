@@ -1,0 +1,357 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0D0D0D;
+  --bg-card: #1a1a1a;
+  --bg-card-hover: #222222;
+  --border: #2a2a2a;
+  --teal: #4EC3C9;
+  --teal-dark: #3aa8ae;
+  --green: #3ECF8E;
+  --text: #e8e8e8;
+  --text-muted: #8a8a8a;
+  --text-dim: #5a5a5a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--teal);
+    color: #000;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .bg-card {
+    background-color: var(--bg-card);
+  }
+
+  .border-subtle {
+    border-color: var(--border);
+  }
+
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-dim);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 900px) {
+  #bundleSidebar {
+    display: none;
+    width: 100%;
+    position: fixed !important;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    max-height: 65vh;
+    overflow-y: auto;
+    z-index: 199;
+    border-radius: 16px 16px 0 0 !important;
+    border: none !important;
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.6);
+  }
+  #bundleSidebar.open {
+    display: block;
+  }
+  .drawer-trigger-bar {
+    display: flex !important;
+  }
+}
+
+@layer components {
+  /* Bundle card */
+  .bundle-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .bundle-card:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px var(--teal-glow);
+  }
+  .bundle-card.featured {
+    border: 1.5px solid var(--teal);
+  }
+
+  /* Buttons */
+  .btn-teal-outline {
+    background: transparent;
+    color: var(--teal);
+    border: 1.5px solid var(--teal);
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .btn-teal-outline:hover {
+    background: var(--teal);
+    color: #000;
+  }
+
+  .btn-teal-solid {
+    background: var(--teal);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .btn-teal-solid:hover {
+    background: var(--teal-dark);
+  }
+  .btn-teal-solid:disabled {
+    background: #1f1f1f;
+    color: var(--text-dim);
+    cursor: default;
+  }
+
+  /* Section header */
+  .sec-header {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--teal);
+    padding: 0.3rem 0.75rem;
+    border-left: 3px solid var(--teal);
+    background: var(--teal-glow);
+    border-radius: 0 6px 6px 0;
+  }
+
+  /* Tier card */
+  .tier-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s;
+  }
+  .tier-card:hover {
+    border-color: #3a3a3a;
+  }
+  .tier-card.featured {
+    border: 1.5px solid var(--teal);
+  }
+  .tier-card.selected {
+    border: 1.5px solid var(--teal);
+    background: rgba(78, 195, 201, 0.05);
+  }
+
+  /* Tier add button */
+  .tier-add-btn {
+    width: 100%;
+    padding: 0.45rem;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--teal);
+    background: transparent;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .tier-add-btn:hover,
+  .tier-add-btn.added {
+    background: var(--teal);
+    color: #000;
+  }
+
+  /* Addon button */
+  .addon-btn {
+    padding: 0.28rem 0.7rem;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid var(--teal);
+    background: transparent;
+    color: var(--teal);
+    transition: all 0.15s;
+    white-space: nowrap;
+    letter-spacing: 0.04em;
+  }
+  .addon-btn:hover,
+  .addon-btn.added {
+    background: var(--teal);
+    color: #000;
+  }
+
+  /* Category tab */
+  .cat-tab {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0.4rem 0.85rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .cat-tab:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+  .cat-tab.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #000;
+  }
+
+  /* Pricing model button */
+  .pricing-model-btn {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0.3rem 0.7rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.04em;
+  }
+  .pricing-model-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+  .pricing-model-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #000;
+  }
+
+  /* Billing option */
+  .billing-option {
+    flex: 1;
+    min-width: 140px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #111;
+    position: relative;
+  }
+  .billing-option:hover {
+    border-color: var(--teal);
+  }
+  .billing-option.active {
+    border-color: var(--teal);
+    background: rgba(78, 195, 201, 0.06);
+  }
+
+  /* Form input */
+  .form-input {
+    width: 100%;
+    background: #1a1a1a;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem 0.85rem;
+    color: var(--text);
+    font-size: 13px;
+    transition: border-color 0.15s;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: var(--teal);
+  }
+
+  /* Back button */
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.4rem 0.85rem;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.05em;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .back-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* Customize CTA button */
+  .customize-cta-btn {
+    background: var(--teal);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+  }
+  .customize-cta-btn:hover {
+    background: #fff;
+    color: #000;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(78, 195, 201, 0.25);
+  }
+}
